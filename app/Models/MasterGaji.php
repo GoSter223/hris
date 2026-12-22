@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MasterGaji extends Model
+{
+    use HasFactory;
+
+    protected $table = 'master_gaji';
+
+    protected $fillable = [
+        'data_pegawai_organikplnt_id',
+        'gaji_dasar',
+        'honorium',
+        'honorer',
+        'tarif_grade_p1',
+        't_posisi_p2_1a',
+        't_posisi_p2_1b',
+        't_lokasi',
+        't_perumahan',
+        't_transportasi',
+        't_komunikasi',
+        'dplk_dibayar_perusahaan',
+        'tunjangan_lainnya1_uraian',
+        'tunjangan_lainnya1_rupiah',
+        'tunjangan_lainnya2_uraian',
+        'tunjangan_lainnya2_rupiah',
+        'tunjangan_lainnya3_uraian',
+        'tunjangan_lainnya3_rupiah',
+        'tunjangan_lainnya4_uraian',
+        'tunjangan_lainnya4_rupiah',
+        'jp_perusahaan_persen',
+        'jp_perusahaan_rupiah',
+        'jkm_perusahaan_persen',
+        'jkm_perusahaan_rupiah',
+        'jkk_perusahaan_persen',
+        'jkk_perusahaan_rupiah',
+        'jht_perusahaan_persen',
+        'jht_perusahaan_rupiah',
+        'bpjs_kes_perusahaan_persen',
+        'jp_pegawai_persen',
+        'jp_pegawai_rupiah',
+        'jht_pegawai_persen',
+        'jht_pegawai_rupiah',
+        'bpjs_kes_pegawai_persen',
+        'potongan_koperasi',
+        'potongan_bazis',
+        'dplk_persero',
+        'dplk_dibayar_pegawai_persen',
+        'pot_dplk_pribadi',
+        'cop_kendaraan',
+        'iuran_peserta',
+        'potongan_brpr',
+        'sewa_mess',
+        'potongan_qurban',
+        'potongan_arisan',
+        'pot_lainnya1_uraian',
+        'pot_lainnya1_rupiah',
+        'pot_lainnya2_uraian',
+        'pot_lainnya2_rupiah',
+        'pot_lainnya3_uraian',
+        'pot_lainnya3_rupiah',
+        'pot_lainnya4_uraian',
+        'pot_lainnya4_rupiah',
+    ];
+
+    protected $casts = [
+        'gaji_dasar' => 'decimal:2',
+        'honorium' => 'decimal:2',
+        'honorer' => 'decimal:2',
+        'tarif_grade_p1' => 'decimal:2',
+        't_posisi_p2_1a' => 'decimal:2',
+        't_posisi_p2_1b' => 'decimal:2',
+        't_lokasi' => 'decimal:2',
+        't_perumahan' => 'decimal:2',
+        't_transportasi' => 'decimal:2',
+        't_komunikasi' => 'decimal:2',
+        'dplk_dibayar_perusahaan' => 'decimal:2',
+        'tunjangan_lainnya1_rupiah' => 'decimal:2',
+        'tunjangan_lainnya2_rupiah' => 'decimal:2',
+        'tunjangan_lainnya3_rupiah' => 'decimal:2',
+        'tunjangan_lainnya4_rupiah' => 'decimal:2',
+        'jp_perusahaan_persen' => 'decimal:2',
+        'jp_perusahaan_rupiah' => 'decimal:2',
+        'jkm_perusahaan_persen' => 'decimal:2',
+        'jkm_perusahaan_rupiah' => 'decimal:2',
+        'jkk_perusahaan_persen' => 'decimal:2',
+        'jkk_perusahaan_rupiah' => 'decimal:2',
+        'jht_perusahaan_persen' => 'decimal:2',
+        'jht_perusahaan_rupiah' => 'decimal:2',
+        'bpjs_kes_perusahaan_persen' => 'decimal:2',
+        'jp_pegawai_persen' => 'decimal:2',
+        'jp_pegawai_rupiah' => 'decimal:2',
+        'jht_pegawai_persen' => 'decimal:2',
+        'jht_pegawai_rupiah' => 'decimal:2',
+        'bpjs_kes_pegawai_persen' => 'decimal:2',
+        'potongan_koperasi' => 'decimal:2',
+        'potongan_bazis' => 'decimal:2',
+        'dplk_persero' => 'decimal:2',
+        'dplk_dibayar_pegawai_persen' => 'decimal:2',
+        'pot_dplk_pribadi' => 'decimal:2',
+        'cop_kendaraan' => 'decimal:2',
+        'iuran_peserta' => 'decimal:2',
+        'potongan_brpr' => 'decimal:2',
+        'sewa_mess' => 'decimal:2',
+        'potongan_qurban' => 'decimal:2',
+        'potongan_arisan' => 'decimal:2',
+        'pot_lainnya1_rupiah' => 'decimal:2',
+        'pot_lainnya2_rupiah' => 'decimal:2',
+        'pot_lainnya3_rupiah' => 'decimal:2',
+        'pot_lainnya4_rupiah' => 'decimal:2',
+    ];
+    public function dataPegawai()
+    {
+        return $this->belongsTo(DataPegawai::class, 'data_pegawai_organikplnt_id');
+    }
+}
